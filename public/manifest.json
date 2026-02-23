@@ -1,0 +1,22 @@
+{
+    "name": "Saarthi AI: Advance Assistance System",
+    "short_name": "Saarthi AI",
+    "description": "AI-powered assistive app for impaired users",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#000000",
+    "theme_color": "#000000",
+    "orientation": "potrait",
+    "icons": [
+        {
+            "src": "/vite.svg",
+            "sizes": "192x192",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/vite.svg",
+            "sizes": "512x512",
+            "purpose":"any maskable"
+        }
+    ]
+}
