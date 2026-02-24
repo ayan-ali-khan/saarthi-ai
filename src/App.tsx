@@ -60,8 +60,103 @@ function App() {
       </header>
 
       <main className='appMain'>
-        <section className='card cameraCard'>
+        <section className="card cameraCard">
+          <CameraView
+            ref={cameraRef}
+            isDetecting={isDetecting}
+            onStatus={controls.onStatus}
+            onSpeak={controls.onSpeak}
+          />
+        </section>
 
+        <section className="card controlsCard" aria-label="Controls">
+          <div className="statusRow">
+            <div className="statusLabel">Status</div>
+            <div className="statusValue" aria-live="polite">
+              {status}
+            </div>
+          </div>
+
+          <div className="statusRow">
+            <div className="statusLabel">Voice</div>
+            <div className="statusValue" aria-live="polite">
+              {voiceStatus}
+            </div>
+          </div>
+
+          <div className="buttonRow">
+            <button
+              className="btn"
+              onClick={() => setIsDetecting(true)}
+              disabled={isDetecting}
+            >
+              Start
+            </button>
+            <button
+              className="btn"
+              onClick={() => {
+                setIsDetecting(false)
+                stopSpeaking()
+              }}
+              disabled={!isDetecting}
+            >
+              Stop
+            </button>
+          </div>
+
+          <div className="buttonRow">
+            <button
+              className="btn"
+              onClick={() => {
+                if (!isDetecting) setIsDetecting(true)
+                cameraRef.current?.readText()
+              }}
+            >
+              Read text
+            </button>
+            <button
+              className="btn"
+              onClick={() => {
+                if (!isDetecting) setIsDetecting(true)
+                cameraRef.current?.describeScene()
+              }}
+            >
+              Describe scene
+            </button>
+          </div>
+
+          <div className="buttonRow">
+            <button
+              className="btn"
+              onClick={() => {
+                if (!isDetecting) setIsDetecting(true)
+                cameraRef.current?.detectCurrency()
+              }}
+            >
+              Currency value
+            </button>
+
+            <button
+              className="btn"
+              onClick={() => {
+                if (!isDetecting) setIsDetecting(true)
+                cameraRef.current?.handGesture()
+              }}
+            >
+              Hand Detection
+            </button>
+          </div>
+
+          <div className="hint">
+            Tip: on mobile, allow camera permission and keep the phone steady for best results.
+          </div>
+
+          <div className="statusRow">
+            <div className="statusLabel">Last spoken</div>
+            <div className="statusValue" aria-live="polite">
+              {lastSpoken || '—'}
+            </div>
+          </div>
         </section>
       </main>
     </div>
